@@ -1,0 +1,49 @@
+# Локальный WordPress для проверки плагина и выкладки (не связан с боевым сайтом).
+#   docker compose -f dev/docker-compose.yml up -d
+#   bash dev/setup.sh
+# Сайт: http://localhost:8088
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp-local-only
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+
+  wp:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports:
+      - "8088:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp
+      # Пароли приложений по http разрешены только для локального окружения
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE', 'local');
+    volumes:
+      - wp:/var/www/html
+      - ../wp-plugin/akt-design-system:/var/www/html/wp-content/plugins/akt-design-system
+
+  cli:
+    image: wordpress:cli-php8.3
+    depends_on: [db, wp]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp-local-only
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - wp:/var/www/html
+      - ../wp-plugin/akt-design-system:/var/www/html/wp-content/plugins/akt-design-system
+    profiles: [cli]
+
+volumes:
+  db:
+  wp:

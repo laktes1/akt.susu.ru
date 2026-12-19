@@ -1,0 +1,537 @@
+/*
+ * AKT Design System — общие стили сайта НОЦ АКТ.
+ *
+ * Как пользоваться в Elementor: блоку (контейнеру или виджету) назначается класс
+ * в «Дополнительно → CSS-классы». Цвета, шрифты и отступы во вкладке «Стиль»
+ * не задаются — внешний вид приходит отсюда.
+ *
+ * Все селекторы начинаются с классов akt-*, поэтому на страницы без этих
+ * классов файл не влияет.
+ *
+ * Компоненты:
+ *   Контейнеры: akt-section (+ --alt, --strip, --dark), akt-hero, akt-row,
+ *               akt-grid (+ --2, --3, --6), akt-card (+ --center), akt-panel
+ *   Виджеты:    akt-kicker, akt-hero__num, akt-hero__sub, akt-hero__name,
+ *               akt-lead, akt-small, akt-notice, akt-card__num, akt-icon,
+ *               akt-btn (+ --ghost), akt-list (+ --meta, --docs, --facts),
+ *               akt-video, akt-map
+ *   Шорткоды:   [akt_archive], [akt_gallery]
+ */
+
+:root {
+	--akt-bg: #030820;
+	--akt-bg-1: #06142c;
+	--akt-bg-2: #081a34;
+	--akt-bg-3: #07152b;
+	--akt-bg-footer: #020817;
+	--akt-text: #f7f9fc;
+	--akt-muted: #cfdae8;
+	--akt-dim: #91a4ba;
+	--akt-ice: #a9d7f5;
+	--akt-kicker: #8dbfe5;
+	--akt-link: #9ed2f4;
+	--akt-line: rgba(159, 203, 237, .22);
+	--akt-line-strong: rgba(120, 181, 226, .32);
+	--akt-accent: #164d7e;
+	--akt-accent-hover: #2875ad;
+	--akt-surface: linear-gradient(145deg, rgba(11, 37, 71, .94), rgba(3, 13, 31, .96));
+	--akt-surface-card: linear-gradient(145deg, rgba(17, 54, 91, .8), rgba(4, 17, 39, .88));
+	--akt-radius: 8px;
+	--akt-font: "Roboto", Arial, Helvetica, sans-serif;
+	--akt-content: 1180px;
+	--akt-pad-x: clamp(20px, 5vw, 76px);
+	--akt-hero-image: url("https://akt.susu.ru/wp-content/uploads/2026/11/%D0%B7%D0%B0%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BE%D0%BA-%D1%81%D0%B0%D0%B9%D1%82%D0%B5-scaled.png");
+}
+
+/* ---------- Секции ---------- */
+
+.e-con.akt-section,
+.e-con.akt-hero {
+	--content-width: min(100%, var(--akt-content));
+	--row-gap: 20px;
+	--column-gap: 20px;
+	--gap: 20px;
+	padding: 76px var(--akt-pad-x);
+	background: linear-gradient(180deg, var(--akt-bg-1), var(--akt-bg-2));
+	/* Elementor лениво грузит фоны секций ниже первого экрана (background-image: none
+	   до прокрутки) — цвет-подложка не даёт мелькать белому */
+	background-color: var(--akt-bg-1);
+	color: var(--akt-text);
+	font-family: var(--akt-font);
+	line-height: 1.55;
+}
+.e-con.akt-section > .e-con-inner,
+.e-con.akt-hero > .e-con-inner {
+	max-width: min(100%, var(--akt-content));
+	gap: 20px;
+}
+.e-con.akt-section--alt { background: var(--akt-bg-3); }
+.e-con.akt-section--strip {
+	background: linear-gradient(180deg, #071a35, #061329) #071a35;
+	border-top: 1px solid var(--akt-line);
+	border-bottom: 1px solid var(--akt-line);
+}
+.e-con.akt-section--dark { background: var(--akt-bg-footer); border-top: 1px solid var(--akt-line); }
+
+/* ---------- Глобальные цвета и шрифты Elementor внутри блоков AKT ----------
+   Elementor красит виджеты глобальными цветами/шрифтами набора (Kit) через var(--e-global-*).
+   В редакторе он вешает эти умолчания на каждый элемент отдельно, с той же силой селектора,
+   что у наших правил, и подключает позже — поэтому одних наших правил мало: в редакторе
+   выигрывал Kit (голубые заголовки, чёрный текст, зелёные кнопки).
+   Здесь переопределяются сами переменные — только внутри блоков AKT. Тогда и редактор,
+   и сайт показывают одно и то же, а остальные страницы сайта не затронуты. */
+.e-con.akt-section,
+.e-con.akt-hero {
+	--e-global-color-primary: var(--akt-text);
+	--e-global-color-secondary: var(--akt-muted);
+	--e-global-color-text: var(--akt-muted);
+	--e-global-color-accent: var(--akt-accent);
+	--e-global-typography-primary-font-family: "Roboto";
+	--e-global-typography-primary-font-weight: 400;
+	--e-global-typography-text-font-family: "Roboto";
+	--e-global-typography-text-font-size: 17px;
+	--e-global-typography-text-font-weight: 400;
+	--e-global-typography-accent-font-family: "Roboto";
+	--e-global-typography-accent-font-weight: 600;
+}
+.e-con[class*="akt-"] .elementor-widget-heading:has(h3.elementor-heading-title) { --e-global-typography-primary-font-weight: 600; }
+.e-con.akt-card--center .elementor-widget-heading { --e-global-typography-primary-font-weight: 400; }
+.elementor-widget-heading.akt-hero__num,
+.elementor-widget-heading.akt-hero__sub { --e-global-typography-primary-font-weight: 300; }
+.elementor-widget-heading.akt-kicker { --e-global-color-primary: var(--akt-kicker); --e-global-typography-primary-font-weight: 700; }
+.e-con.akt-hero .elementor-widget-heading.akt-kicker { --e-global-color-primary: var(--akt-ice); --e-global-typography-primary-font-weight: 400; }
+.elementor-widget-heading.akt-card__num { --e-global-color-primary: #87bfe8; }
+.elementor-widget-text-editor.akt-lead { --e-global-color-text: #d6e1ed; --e-global-typography-text-font-size: 18px; }
+.elementor-widget-text-editor.akt-small { --e-global-color-text: var(--akt-dim); --e-global-typography-text-font-size: 13px; }
+.elementor-widget-text-editor.akt-notice { --e-global-color-text: #d7e5f4; }
+.elementor-widget-icon-list.akt-list { --e-global-color-primary: var(--akt-ice); --e-global-color-secondary: var(--akt-muted); --e-global-typography-text-font-size: 16px; }
+.elementor-widget-icon-list.akt-list--meta { --e-global-color-secondary: #e3edf8; --e-global-typography-text-font-size: 15px; }
+.elementor-widget-icon-list.akt-list--docs { --e-global-color-secondary: #dbeaff; }
+.elementor-widget-icon.akt-icon { --e-global-color-primary: #c4e6ff; }
+.elementor-widget-button.akt-btn--ghost { --e-global-color-accent: rgba(4, 15, 37, .45); }
+.elementor-widget-button.akt-btn .elementor-button:hover,
+.elementor-widget-button.akt-btn .elementor-button:focus-visible { --e-global-color-accent: var(--akt-accent-hover); }
+
+/* Внутри akt-контейнеров расстояния задаёт gap, а не отступы виджетов */
+.e-con[class*="akt-"] > .elementor-widget,
+.e-con[class*="akt-"] > .e-con-inner > .elementor-widget {
+	margin-block-end: 0;
+}
+
+/* Базовая типографика внутри секций (перебивает глобальные цвета Elementor) */
+.e-con.akt-section .elementor-widget-heading .elementor-heading-title,
+.e-con.akt-hero .elementor-widget-heading .elementor-heading-title {
+	font-family: var(--akt-font);
+	color: var(--akt-text);
+	font-weight: 400;
+	line-height: 1.15;
+}
+.e-con.akt-section h1.elementor-heading-title { font-size: clamp(30px, 4vw, 48px); }
+.e-con.akt-section h2.elementor-heading-title { font-size: clamp(28px, 3vw, 42px); }
+.e-con.akt-section h3.elementor-heading-title { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.e-con.akt-section .elementor-widget-text-editor {
+	font-family: var(--akt-font);
+	color: var(--akt-muted);
+	font-size: 17px;
+	line-height: 1.6;
+}
+.e-con.akt-section .elementor-widget-text-editor p { margin: 0 0 12px; }
+.e-con.akt-section .elementor-widget-text-editor p:last-child { margin-bottom: 0; }
+.e-con.akt-section .elementor-widget-text-editor ul { margin: 0; padding-left: 20px; }
+.e-con.akt-section .elementor-widget-text-editor li { margin: 8px 0; }
+.e-con.akt-section .elementor-widget-text-editor li::marker { color: var(--akt-ice); }
+.e-con.akt-section .elementor-widget-text-editor a,
+.e-con.akt-section .elementor-widget-text-editor strong a { color: var(--akt-link); text-decoration: underline; text-underline-offset: 3px; }
+.e-con.akt-section .elementor-widget-text-editor strong { color: var(--akt-text); }
+
+/* ---------- Шапка (hero) ---------- */
+
+.e-con.akt-hero {
+	min-height: 640px;
+	justify-content: center;
+	padding-top: 80px;
+	padding-bottom: 70px;
+	background:
+		linear-gradient(90deg, rgba(2, 6, 31, .96) 0%, rgba(2, 6, 31, .78) 38%, rgba(2, 6, 31, 0) 64%),
+		var(--akt-hero-image) right center / cover no-repeat,
+		#02061f;
+}
+.e-con.akt-hero > .e-con-inner { justify-content: center; }
+.e-con.akt-hero > .e-con-inner > *,
+.e-con.akt-hero > :not(.e-con-inner) { max-width: 720px; }
+
+.elementor-widget-heading.akt-hero__num .elementor-heading-title {
+	font-size: clamp(96px, 12vw, 180px);
+	font-weight: 300;
+	line-height: .82;
+	letter-spacing: -.06em;
+}
+.elementor-widget-heading.akt-hero__sub .elementor-heading-title {
+	font-size: clamp(20px, 2.6vw, 38px);
+	font-weight: 300;
+	line-height: 1.18;
+}
+.elementor-widget-heading.akt-hero__name .elementor-heading-title {
+	font-size: clamp(28px, 3.8vw, 52px);
+	letter-spacing: .26em;
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+
+/* ---------- Раскладки ---------- */
+
+.e-con.akt-row {
+	--flex-direction: row;
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px 24px;
+	padding: 0;
+}
+.e-con.akt-row > .elementor-widget { width: auto; max-width: 100%; flex: 0 1 auto; }
+.e-con.akt-row--top { align-items: flex-start; flex-wrap: nowrap; }
+
+.e-con.akt-grid {
+	--display: grid;
+	display: grid;
+	grid-template-columns: repeat(var(--akt-cols, 3), minmax(0, 1fr));
+	gap: 16px;
+	padding: 0;
+	margin-top: 12px;
+}
+.e-con.akt-grid--2 { --akt-cols: 2; gap: 24px; }
+.e-con.akt-grid--3 { --akt-cols: 3; }
+.e-con.akt-grid--6 { --akt-cols: 6; gap: 13px; }
+.e-con.akt-grid > .e-con,
+.e-con.akt-grid > .elementor-widget { width: auto; min-width: 0; }
+
+/* Колонки — по фактической ширине секции, а не окна: на сайте слева меню темы,
+   и при среднем окне 6 карточек иначе сжимаются до рваных слов */
+.e-con.akt-section > .e-con-inner { container-type: inline-size; }
+@container (max-width: 980px) { .e-con.akt-grid--6 { --akt-cols: 3; } }
+@container (max-width: 520px) { .e-con.akt-grid--6 { --akt-cols: 2; } }
+.e-con.akt-card .elementor-heading-title { hyphens: auto; overflow-wrap: break-word; }
+
+/* Простая колонка без оформления (например, внутри akt-grid) */
+.e-con.akt-stack {
+	--row-gap: 10px;
+	--gap: 10px;
+	gap: 10px;
+	padding: 0;
+	justify-content: flex-start;
+}
+
+/* ---------- Карточки и панели ---------- */
+
+.e-con.akt-card,
+.e-con.akt-panel {
+	--row-gap: 12px;
+	--gap: 12px;
+	gap: 12px;
+	justify-content: flex-start;
+	border: 1px solid var(--akt-line);
+	border-radius: var(--akt-radius);
+	background: var(--akt-surface);
+	box-shadow: 0 18px 45px rgba(0, 0, 0, .18);
+	padding: 24px;
+	transition: transform .25s, border-color .25s;
+}
+.e-con.akt-panel { padding: 28px; border-radius: 9px; --row-gap: 16px; gap: 16px; }
+.e-con.akt-card { background: var(--akt-surface-card); border-color: var(--akt-line-strong); }
+/* Содержимое прижато к верху: значки, номера и начала названий в ряду — на одной высоте,
+   карточки ряда одной высоты (сетка тянет их по самой высокой) */
+.e-con.akt-card--center {
+	align-items: center;
+	justify-content: flex-start;
+	text-align: center;
+	min-height: 158px;
+	padding: 24px 13px 20px;
+}
+.e-con.akt-card--center > .elementor-widget-icon {
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.e-con.akt-card--center > .elementor-widget-icon .elementor-icon { line-height: 1; }
+.e-con.akt-card--center .elementor-heading-title { font-size: 15px !important; font-weight: 400 !important; line-height: 1.35 !important; }
+.e-con.akt-card:hover { transform: translateY(-4px); border-color: #8cccf5; }
+.e-con.akt-panel--flat { box-shadow: none; }
+
+.elementor-widget-heading.akt-card__num .elementor-heading-title {
+	font-size: 13px;
+	letter-spacing: .15em;
+	color: #87bfe8;
+	text-transform: uppercase;
+}
+
+.elementor-widget-icon.akt-icon .elementor-icon {
+	color: #c4e6ff;
+	fill: #c4e6ff;
+	font-size: 34px;
+}
+.elementor-widget-icon.akt-icon .elementor-icon svg { width: 34px; height: 34px; }
+
+/* ---------- Текстовые элементы ---------- */
+
+.elementor-widget-heading.akt-kicker .elementor-heading-title {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: var(--akt-kicker);
+	line-height: 1.4;
+}
+.e-con.akt-hero .elementor-widget-heading.akt-kicker .elementor-heading-title { color: var(--akt-ice); letter-spacing: .24em; font-weight: 400; font-size: 13px; }
+
+.elementor-widget-text-editor.akt-lead { max-width: 850px; font-size: 18px; color: #d6e1ed; }
+.elementor-widget-text-editor.akt-small { font-size: 13px; color: var(--akt-dim); }
+.elementor-widget-text-editor.akt-notice {
+	border-left: 3px solid #75b8e5;
+	padding: 4px 0 4px 18px;
+	color: #d7e5f4;
+}
+
+/* ---------- Кнопки ---------- */
+
+.elementor-widget-button.akt-btn .elementor-button {
+	display: inline-flex;
+	align-items: center;
+	padding: 13px 24px;
+	border: 1px solid rgba(172, 218, 250, .65);
+	border-radius: 5px;
+	background: var(--akt-accent);
+	color: #fff;
+	font-family: var(--akt-font);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: .02em;
+	line-height: 1.2;
+	transition: background .2s, transform .2s;
+}
+.elementor-widget-button.akt-btn .elementor-button:hover,
+.elementor-widget-button.akt-btn .elementor-button:focus-visible {
+	background: var(--akt-accent-hover);
+	color: #fff;
+	transform: translateY(-2px);
+}
+.elementor-widget-button.akt-btn--ghost .elementor-button { background: rgba(4, 15, 37, .45); }
+
+/* ---------- Списки (виджет «Список значков») ---------- */
+
+.elementor-widget-icon-list.akt-list {
+	--e-icon-list-icon-size: 18px;
+	font-family: var(--akt-font);
+	font-size: 16px;
+	color: var(--akt-muted);
+}
+.elementor-widget-icon-list.akt-list .elementor-icon-list-item > a,
+.elementor-widget-icon-list.akt-list .elementor-icon-list-item > .elementor-icon-list-text,
+.elementor-widget-icon-list.akt-list .elementor-icon-list-text {
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	color: inherit;
+}
+.elementor-widget-icon-list.akt-list .elementor-icon-list-icon i { color: var(--akt-ice); }
+.elementor-widget-icon-list.akt-list .elementor-icon-list-icon svg { fill: var(--akt-ice); }
+.elementor-widget-icon-list.akt-list .elementor-icon-list-item:not(:last-child)::after { display: none; }
+
+/* Даты/место в шапке — в строку */
+.elementor-widget-icon-list.akt-list--meta { font-size: 15px; color: #e3edf8; }
+.elementor-widget-icon-list.akt-list--meta .elementor-icon-list-items { gap: 10px 28px; }
+.elementor-widget-icon-list.akt-list--meta .elementor-inline-item { margin: 0 !important; padding: 0 !important; }
+
+/* Ключевые факты — столбиком с разделителями */
+.elementor-widget-icon-list.akt-list--facts .elementor-icon-list-item {
+	padding: 12px 0 !important;
+	border-bottom: 1px solid var(--akt-line);
+	align-items: flex-start;
+}
+.elementor-widget-icon-list.akt-list--facts .elementor-icon-list-item:last-child { border-bottom: 0; }
+.elementor-widget-icon-list.akt-list--facts .elementor-icon-list-icon { padding-top: 3px; }
+
+/* Документы — плитки */
+.elementor-widget-icon-list.akt-list--docs .elementor-icon-list-items {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 10px;
+}
+.elementor-widget-icon-list.akt-list--docs .elementor-icon-list-item {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 1px solid var(--akt-line);
+	border-radius: 6px;
+	background: rgba(10, 34, 63, .7);
+	transition: border-color .2s, background .2s;
+}
+.elementor-widget-icon-list.akt-list--docs .elementor-icon-list-item > a { padding: 14px 15px; gap: 4px; color: #dbeaff; width: 100%; }
+.elementor-widget-icon-list.akt-list--docs .elementor-icon-list-item:hover { border-color: #8cccf5; background: #0f3058; }
+
+/* ---------- Медиа ---------- */
+
+.elementor-widget-html.akt-video iframe,
+.akt-video iframe {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	height: auto;
+	border: 0;
+	border-radius: 7px;
+	background: var(--akt-bg-footer);
+}
+
+.elementor-widget-google_maps.akt-map iframe {
+	display: block;
+	width: 100%;
+	height: 340px;
+	border-radius: var(--akt-radius);
+	border: 1px solid var(--akt-line);
+	filter: invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95);
+}
+
+/* [akt_gallery] */
+.akt-gallery {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+}
+.akt-gallery__item {
+	display: block;
+	position: relative;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	border: 1px solid var(--akt-line);
+	border-radius: 7px;
+	background: #0e2947;
+}
+.akt-gallery__item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform .35s, opacity .35s;
+	opacity: .92;
+}
+.akt-gallery__item:hover img { transform: scale(1.06); opacity: 1; }
+/* Первый снимок крупнее: заодно закрывает «дыру» в последнем ряду при 21 фото */
+.akt-gallery__item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+/* Картинка заполняет крупную плитку, но не задаёт высоту рядов (вертикальные фото иначе растягивают сетку) */
+.akt-gallery__item:first-child img { position: absolute; inset: 0; }
+
+/* Галерея из медиатеки: виджет Elementor «Базовая галерея» с классом akt-photos.
+   Фото добавляются и переставляются в Elementor; WordPress выводит их через [gallery],
+   у которого свои инлайн-стили с #id — поэтому здесь !important на размерах. */
+.elementor-widget-image-gallery.akt-photos .gallery {
+	display: grid !important;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+	margin: 0 !important;
+}
+.elementor-widget-image-gallery.akt-photos .gallery br { display: none; }
+.elementor-widget-image-gallery.akt-photos .gallery-item {
+	position: relative;
+	width: auto !important;
+	max-width: none !important;
+	float: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	border: 1px solid var(--akt-line);
+	border-radius: 7px;
+	background: #0e2947;
+}
+.elementor-widget-image-gallery.akt-photos .gallery-icon,
+.elementor-widget-image-gallery.akt-photos .gallery-icon a { display: block; width: 100%; height: 100%; }
+.elementor-widget-image-gallery.akt-photos .gallery-item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border: 0 !important;
+	opacity: .92;
+	transition: transform .35s, opacity .35s;
+}
+.elementor-widget-image-gallery.akt-photos .gallery-item:hover img { transform: scale(1.06); opacity: 1; }
+.elementor-widget-image-gallery.akt-photos .gallery-caption { display: none; }
+/* Первый снимок крупнее; картинка не задаёт высоту рядов */
+.elementor-widget-image-gallery.akt-photos .gallery-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+.elementor-widget-image-gallery.akt-photos .gallery-item:first-child img { position: absolute; inset: 0; }
+
+/* Подсказка в редакторе Elementor, когда виджет ещё не настроен (на сайте не выводится) */
+.akt-editor-hint {
+	padding: 18px;
+	border: 1px dashed var(--akt-ice);
+	border-radius: 6px;
+	color: var(--akt-ice);
+	font: 14px/1.4 var(--akt-font);
+	text-align: center;
+}
+
+/* [akt_archive] */
+.akt-archive {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+	gap: 12px;
+	font-family: var(--akt-font);
+}
+.akt-archive a {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	padding: 16px 18px;
+	border: 1px solid var(--akt-line);
+	border-radius: 6px;
+	background: rgba(14, 43, 76, .55);
+	color: #dceafa;
+	text-decoration: none;
+	transition: background .2s, border-color .2s;
+}
+.akt-archive a:hover { background: #143a60; border-color: #8cccf5; color: #fff; }
+.akt-archive__num { font-size: 24px; font-weight: 300; color: #fff; }
+.akt-archive__label { font-size: 14px; color: var(--akt-muted); }
+
+/* ---------- Адаптивность (брейкпоинты Elementor) ---------- */
+
+@media (max-width: 1100px) {
+	.e-con.akt-grid--6 { --akt-cols: 3; }
+	.akt-gallery,
+	.elementor-widget-image-gallery.akt-photos .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1024px) {
+	.e-con.akt-grid--3,
+	.e-con.akt-grid--2 { --akt-cols: 1; }
+	.e-con.akt-hero {
+		background:
+			linear-gradient(90deg, rgba(2, 6, 31, .95) 0%, rgba(2, 6, 31, .8) 55%, rgba(2, 6, 31, .35) 100%),
+			var(--akt-hero-image) 70% center / cover no-repeat,
+			#02061f;
+	}
+}
+@media (max-width: 767px) {
+	.e-con.akt-section,
+	.e-con.akt-hero { padding: 56px 20px; }
+	.e-con.akt-hero { min-height: 560px; }
+	.e-con.akt-grid--6 { --akt-cols: 2; gap: 9px; }
+	.e-con.akt-card--center { min-height: 135px; padding: 15px 8px; }
+	.e-con.akt-panel { padding: 22px; }
+	.akt-gallery,
+	.elementor-widget-image-gallery.akt-photos .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+	.elementor-widget-heading.akt-hero__num .elementor-heading-title { font-size: 84px; }
+	.elementor-widget-heading.akt-hero__sub .elementor-heading-title { font-size: 19px; }
+	.elementor-widget-heading.akt-hero__name .elementor-heading-title { font-size: 26px; letter-spacing: .16em; }
+	.e-con.akt-row--top { gap: 14px; }
+	.elementor-widget-icon-list.akt-list--meta .elementor-icon-list-items { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 400px) {
+	.elementor-widget-heading.akt-hero__num .elementor-heading-title { font-size: 68px; }
+	.elementor-widget-heading.akt-hero__name .elementor-heading-title { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.e-con.akt-card,
+	.akt-gallery__item img,
+	.elementor-widget-button.akt-btn .elementor-button { transition: none; }
+}

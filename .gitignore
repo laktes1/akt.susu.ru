@@ -1,0 +1,15 @@
+# Секреты — передаются отдельно, не коммитить
+.env.local
+dev/.env.dev
+.env*
+!.env.local.example
+
+# Локальные данные и артефакты
+backups/
+preview/
+dist/
+dev/.gallery-ids
+node_modules/
+
+# Крупные исходники макетов
+*.png

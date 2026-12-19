@@ -1,0 +1,40 @@
+{
+	"pages": {
+		"conference_meteor14_test": {
+			"id": 6,
+			"modified_gmt": "2026-12-11 11:54:05"
+		},
+		"akt-block-top": {
+			"id": 27,
+			"modified_gmt": "2026-12-11 11:54:06"
+		},
+		"akt-block-sections": {
+			"id": 28,
+			"modified_gmt": "2026-12-11 11:54:06"
+		},
+		"akt-block-about": {
+			"id": 29,
+			"modified_gmt": "2026-12-11 11:54:06"
+		},
+		"akt-block-participants": {
+			"id": 30,
+			"modified_gmt": "2026-12-11 11:54:06"
+		},
+		"akt-block-gallery": {
+			"id": 31,
+			"modified_gmt": "2026-12-11 11:54:06"
+		},
+		"akt-block-publications": {
+			"id": 32,
+			"modified_gmt": "2026-12-11 11:54:06"
+		},
+		"akt-block-archive": {
+			"id": 33,
+			"modified_gmt": "2026-12-11 11:54:06"
+		},
+		"akt-block-contacts": {
+			"id": 34,
+			"modified_gmt": "2026-12-11 11:54:06"
+		}
+	}
+}
